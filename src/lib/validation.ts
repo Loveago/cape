@@ -341,6 +341,7 @@ export const settingsSchema = z.object({
   // Global Announcement & Dynamic Categories
   announcement_templates: z.string().max(10000).optional(),
   custom_package_categories: z.string().max(5000).optional(),
+  network_validity_labels: z.string().max(5000).optional(),
 
   // Provider APIs & Network Routing
   provider_routing_enabled: z.enum(["true", "false"]).optional(),

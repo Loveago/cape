@@ -8,7 +8,7 @@ import { getAfaSettings } from "@/lib/afa";
 import { NETWORK_ORDER, storeHref } from "@/components/store/brands";
 import { buildWhatsAppLink } from "@/lib/storefront-utils";
 import { StorefrontPortal } from "@/components/store/storefront-portal";
-import type { NetworkProvider } from "@/lib/types";
+import { getNetworkValidity } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
 
@@ -22,13 +22,26 @@ export default async function PublicStorePage({
   const { slug } = await params;
   const { payment, reference, afa } = await searchParams;
 
-  const [storefront, featureSetting, availability, afaSettings] = await Promise.all([
+  const [storefront, featureSetting, availability, afaSettings, validitySetting] = await Promise.all([
     prisma.storefront.findUnique({ where: { slug } }),
     prisma.systemSetting.findUnique({ where: { key: "storefront_feature_enabled" } }),
     getOrderAvailabilityStatus(),
     getAfaSettings(),
+    prisma.systemSetting.findUnique({ where: { key: "network_validity_labels" } }),
   ]);
   if (!storefront || storefront.status !== "ENABLED") notFound();
+
+  let validityMap: Record<string, string> = {};
+  if (validitySetting?.value) {
+    try {
+      const parsed = JSON.parse(validitySetting.value);
+      if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+        validityMap = parsed as Record<string, string>;
+      }
+    } catch {
+      // ignore invalid JSON
+    }
+  }
 
   const effectiveWhatsApp = storefront.whatsapp || storefront.phone || null;
   if (!availability.available) {
@@ -198,7 +211,7 @@ export default async function PublicStorePage({
           name: p.dataPackage.name,
           price: fromPesewas(p.sellingPrice),
           network: p.dataPackage.network,
-          validity: "90 days",
+          validity: getNetworkValidity(p.dataPackage.network, validityMap),
         }))}
         availableNetworks={groups.map((g) => g.network)}
       />

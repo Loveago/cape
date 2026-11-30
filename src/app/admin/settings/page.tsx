@@ -33,6 +33,7 @@ import {
   Clock,
 } from "lucide-react";
 import { ProviderApisSettings } from "@/components/admin/provider-apis-settings";
+import { DEFAULT_NETWORK_VALIDITY } from "@/lib/types";
 import {
   DEFAULT_SCHEDULED_OFFLINE_END,
   DEFAULT_SCHEDULED_OFFLINE_START,
@@ -152,6 +153,33 @@ export default function AdminSettingsPage() {
       return [];
     }
   }, [settings.custom_package_categories]);
+
+  const validityLabels: Record<string, string> = React.useMemo(() => {
+    try {
+      const parsed = settings.network_validity_labels
+        ? JSON.parse(settings.network_validity_labels)
+        : {};
+      return parsed && typeof parsed === "object" && !Array.isArray(parsed)
+        ? (parsed as Record<string, string>)
+        : {};
+    } catch {
+      return {};
+    }
+  }, [settings.network_validity_labels]);
+
+  const validityCategories: string[] = React.useMemo(() => {
+    return Array.from(
+      new Set([
+        "MTN",
+        "MTN OBOLO",
+        "TELECEL",
+        "AIRTELTIGO",
+        "AIRTELTIGO_BIGTIME",
+        ...customCategories,
+        ...Object.keys(validityLabels),
+      ])
+    );
+  }, [customCategories, validityLabels]);
 
   React.useEffect(() => {
     fetch("/api/admin/settings")
@@ -679,6 +707,46 @@ export default function AdminSettingsPage() {
                     <Plus className="h-4 w-4" /> Add Category
                   </Button>
                 </div>
+              </div>
+            </div>
+
+            <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900 space-y-4">
+              <div>
+                <h3 className="text-sm font-semibold text-slate-900 dark:text-white">
+                  Storefront Validity Labels
+                </h3>
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                  Configure the validity badge text shown on storefront bundle cards and checkout dialogs for each network category (e.g. &quot;90 days&quot;, &quot;60 days&quot;, &quot;Non-Expiry&quot;).
+                </p>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                {validityCategories.map((cat) => {
+                  const value =
+                    validityLabels[cat] ??
+                    DEFAULT_NETWORK_VALIDITY[cat] ??
+                    "Non-Expiry";
+                  return (
+                    <div key={cat} className="space-y-1">
+                      <Label className="text-xs font-semibold">{cat}</Label>
+                      <Input
+                        value={value}
+                        onChange={(e) => {
+                          const next = {
+                            ...DEFAULT_NETWORK_VALIDITY,
+                            ...validityLabels,
+                            [cat]: e.target.value,
+                          };
+                          setSettings((s) => ({
+                            ...s,
+                            network_validity_labels: JSON.stringify(next),
+                          }));
+                        }}
+                        placeholder="e.g. Non-Expiry or 60 days"
+                        className="text-xs"
+                      />
+                    </div>
+                  );
+                })}
               </div>
             </div>
           </div>

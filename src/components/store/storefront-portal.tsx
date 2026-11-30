@@ -1195,7 +1195,7 @@ export function StorefrontPortal({
                     {selectedProduct.gbAmount}GB Data Plan
                   </div>
                   <div className="text-[11px] text-[#5A606B] dark:text-[#949AA6] font-medium mt-0.5">
-                    {selectedProduct.validity || "90 Days Validity · Non-Expiry"}
+                    {selectedProduct.validity || "Non-Expiry"}
                   </div>
                 </div>
                 <span className="text-base font-bold text-[#111318] dark:text-[#F4F4F6] font-mono tabular-nums">

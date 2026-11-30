@@ -566,4 +566,26 @@ export const BATCH_ACTION_ELIGIBLE: Record<string, OrderStatus[]> = {
   Refund: ["PENDING", "PROCESSING", "SUCCESS", "FAILED", "CANCELLED"],
 };
 
+export const DEFAULT_NETWORK_VALIDITY: Record<string, string> = {
+  MTN: "90 days",
+  "MTN OBOLO": "Non-Expiry",
+  TELECEL: "60 days",
+  AIRTELTIGO: "60 days",
+  AIRTELTIGO_ISHARE: "60 days",
+  AIRTELTIGO_BIGTIME: "60 days",
+};
+
+export function getNetworkValidity(
+  network: string,
+  validityMap?: Record<string, string> | null
+): string {
+  const key = (network || "").trim();
+  const upper = key.toUpperCase();
+  if (validityMap) {
+    const direct = validityMap[key] ?? validityMap[upper];
+    if (typeof direct === "string" && direct.trim()) return direct.trim();
+  }
+  return DEFAULT_NETWORK_VALIDITY[key] ?? DEFAULT_NETWORK_VALIDITY[upper] ?? "Non-Expiry";
+}
+
 export { orderCode } from "./utils";
