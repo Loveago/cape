@@ -266,7 +266,7 @@ export default function BillingPage() {
                 Choose Top-up Denomination (GHS)
               </label>
               <div className="grid grid-cols-3 sm:grid-cols-5 gap-2">
-                {[20, 50, 100, 200, 500].map((preset) => {
+                {[20, 50, 100, 200, 500, 1000].map((preset) => {
                   const active = amount === String(preset);
                   return (
                     <button

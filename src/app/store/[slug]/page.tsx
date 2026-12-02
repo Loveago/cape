@@ -22,14 +22,40 @@ export default async function PublicStorePage({
   const { slug } = await params;
   const { payment, reference, afa } = await searchParams;
 
-  const [storefront, featureSetting, availability, afaSettings, validitySetting] = await Promise.all([
+  const [
+    storefront,
+    featureSetting,
+    availability,
+    afaSettings,
+    validitySetting,
+    customCategoriesSetting,
+    activePackageNetworks,
+  ] = await Promise.all([
     prisma.storefront.findUnique({ where: { slug } }),
     prisma.systemSetting.findUnique({ where: { key: "storefront_feature_enabled" } }),
     getOrderAvailabilityStatus(),
     getAfaSettings(),
     prisma.systemSetting.findUnique({ where: { key: "network_validity_labels" } }),
+    prisma.systemSetting.findUnique({ where: { key: "custom_package_categories" } }),
+    prisma.dataPackage.findMany({
+      where: { active: true },
+      select: { network: true },
+      distinct: ["network"],
+    }),
   ]);
   if (!storefront || storefront.status !== "ENABLED") notFound();
+
+  let customCategories: string[] = [];
+  if (customCategoriesSetting?.value) {
+    try {
+      const parsed = JSON.parse(customCategoriesSetting.value);
+      if (Array.isArray(parsed)) {
+        customCategories = parsed.filter((c): c is string => typeof c === "string" && c.trim().length > 0);
+      }
+    } catch {
+      // ignore invalid JSON
+    }
+  }
 
   let validityMap: Record<string, string> = {};
   if (validitySetting?.value) {
@@ -213,7 +239,14 @@ export default async function PublicStorePage({
           network: p.dataPackage.network,
           validity: getNetworkValidity(p.dataPackage.network, validityMap),
         }))}
-        availableNetworks={groups.map((g) => g.network)}
+        availableNetworks={Array.from(
+          new Set([
+            ...groups.map((g) => g.network),
+            "MTN OBOLO",
+            ...customCategories,
+            ...activePackageNetworks.map((p) => p.network),
+          ])
+        )}
       />
     </div>
   );
