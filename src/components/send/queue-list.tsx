@@ -404,17 +404,17 @@ export function SendSummary({
         className={cn(
           "w-full flex items-center justify-center gap-2 rounded-2xl py-4 px-6 font-black text-sm shadow-xl transition-all cursor-pointer",
           hasUnavailable
-            ? "bg-rose-600 text-white hover:bg-rose-500 shadow-rose-600/25"
+            ? "bg-rose-600 text-white hover:bg-rose-500 shadow-rose-600/25 border border-rose-500/40"
             : hasInsufficientBalance
-            ? "bg-amber-500 text-slate-950 hover:bg-amber-400 shadow-amber-500/25"
-            : "bg-gradient-to-r from-emerald-500 via-teal-500 to-emerald-600 text-slate-950 hover:from-emerald-400 hover:to-teal-400 shadow-emerald-500/25 active:scale-[0.98]",
+            ? "bg-amber-500 text-slate-950 hover:bg-amber-400 shadow-amber-500/25 border border-amber-400/40"
+            : "bg-emerald-600 text-white hover:bg-emerald-500 shadow-emerald-600/25 border border-emerald-500/40 active:scale-[0.98]",
           (submitting || count === 0 || !submissionEnabled || hasUnavailable) &&
             "opacity-60 cursor-not-allowed pointer-events-none"
         )}
       >
         {submitting ? (
           <>
-            <Loader2 className="h-4 w-4 animate-spin text-slate-950" />
+            <Loader2 className="h-4 w-4 animate-spin text-white" />
             <span>Processing Gateway Dispatch…</span>
           </>
         ) : hasUnavailable ? (

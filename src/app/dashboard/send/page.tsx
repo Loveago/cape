@@ -913,7 +913,7 @@ export default function SendOrderPage() {
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center justify-between gap-1">
                       <h4 className="font-black text-xs sm:text-sm text-slate-900 dark:text-white truncate">
-                        {NETWORK_LABELS[n]}
+                        {NETWORK_LABELS[n] ?? n}
                       </h4>
                       {isSelected ? (
                         <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
@@ -1182,7 +1182,7 @@ export default function SendOrderPage() {
                       type="button"
                       onClick={() => handleText(bulkText, "pasted text")}
                       disabled={!bulkText.trim() || !submissionEnabled}
-                      className="inline-flex h-9 items-center gap-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 px-4 text-xs font-black text-slate-950 shadow-md transition hover:from-emerald-400 hover:to-teal-500 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+                      className="inline-flex h-9 items-center gap-2 rounded-xl border border-emerald-500/40 bg-emerald-600 px-4 text-xs font-black text-white shadow-md transition hover:bg-emerald-500 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
                     >
                       <ClipboardPaste className="h-4 w-4 stroke-[2.5]" />
                       <span>Parse &amp; Queue Orders</span>
