@@ -55,6 +55,12 @@ export function AnnouncementBar({ text, className }: AnnouncementBarProps) {
     }
   };
 
+  const bannerCopies = trimmed.length > 100 ? 1 : 2;
+  const bannerDurationSec = Math.max(
+    22,
+    Math.round((trimmed.length * bannerCopies + 45) * 0.18)
+  );
+
   return (
     <div
       className={`banner-container relative z-40 overflow-hidden bg-[#1D4ED8] dark:bg-[#14161B] text-white border-b border-blue-800/40 dark:border-[#262A34] select-none ${className || ""}`}
@@ -76,16 +82,20 @@ export function AnnouncementBar({ text, className }: AnnouncementBarProps) {
 
         {/* Continuous sliding marquee text */}
         <div className="flex-1 overflow-hidden relative">
-          <div className="animate-banner-slide py-0.5 text-xs sm:text-sm font-semibold tracking-wide text-white flex items-center">
+          <div
+            className="animate-banner-slide py-0.5 text-xs sm:text-sm font-semibold tracking-wide text-white flex items-center"
+            style={{ animationDuration: `${bannerDurationSec}s` }}
+          >
             <span className="inline-flex items-center gap-3 px-6 text-blue-50 dark:text-slate-200">
               <span className="text-amber-300 dark:text-[#F59E0B]">⚡</span>
               <span>{trimmed}</span>
-              <span className="text-white/40 font-bold">·</span>
-              <span className="text-amber-300 dark:text-[#F59E0B]">📢</span>
-              <span>{trimmed}</span>
-              <span className="text-white/40 font-bold">·</span>
-              <span className="text-amber-300 dark:text-[#F59E0B]">⚡</span>
-              <span>{trimmed}</span>
+              {bannerCopies > 1 && (
+                <>
+                  <span className="text-white/40 font-bold">·</span>
+                  <span className="text-amber-300 dark:text-[#F59E0B]">📢</span>
+                  <span>{trimmed}</span>
+                </>
+              )}
             </span>
           </div>
         </div>

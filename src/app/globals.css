@@ -101,7 +101,8 @@ html, body {
   will-change: transform;
 }
 
-.animate-banner-slide:hover {
+.animate-banner-slide:hover,
+.animate-banner-slide:active {
   animation-play-state: paused;
 }
 

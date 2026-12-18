@@ -101,6 +101,11 @@ export function StoreChrome(props: StoreChromeProps) {
 
   const wa = whatsappLink(whatsapp);
   const bannerText = notice?.trim() || "";
+  const bannerCopies = bannerText.length > 100 ? 1 : 2;
+  const bannerDurationSec = Math.max(
+    22,
+    Math.round((bannerText.length * bannerCopies + 45) * 0.18)
+  );
 
   return (
     <div className="min-h-screen bg-[#FAF9F6] dark:bg-[#0C0D10] text-[#111318] dark:text-[#F4F4F6] transition-colors pb-16 sm:pb-0 selection:bg-[#1D4ED8] selection:text-white">
@@ -126,16 +131,20 @@ export function StoreChrome(props: StoreChromeProps) {
 
             {/* Continuous sliding marquee text */}
             <div className="flex-1 overflow-hidden relative">
-              <div className="animate-banner-slide py-0.5 text-xs sm:text-sm font-semibold tracking-wide text-white flex items-center">
+              <div
+                className="animate-banner-slide py-0.5 text-xs sm:text-sm font-semibold tracking-wide text-white flex items-center"
+                style={{ animationDuration: `${bannerDurationSec}s` }}
+              >
                 <span className="inline-flex items-center gap-3 px-6 text-blue-50 dark:text-slate-200">
                   <span className="text-amber-300 dark:text-[#F59E0B]">⚡</span>
                   <span>{bannerText}</span>
-                  <span className="text-white/40 font-bold">·</span>
-                  <span className="text-amber-300 dark:text-[#F59E0B]">📢</span>
-                  <span>{bannerText}</span>
-                  <span className="text-white/40 font-bold">·</span>
-                  <span className="text-amber-300 dark:text-[#F59E0B]">⚡</span>
-                  <span>{bannerText}</span>
+                  {bannerCopies > 1 && (
+                    <>
+                      <span className="text-white/40 font-bold">·</span>
+                      <span className="text-amber-300 dark:text-[#F59E0B]">📢</span>
+                      <span>{bannerText}</span>
+                    </>
+                  )}
                 </span>
               </div>
             </div>
