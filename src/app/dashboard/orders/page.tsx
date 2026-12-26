@@ -539,6 +539,20 @@ export default function OrdersPage() {
         </div>
       </div>
 
+      {pages > 1 && (
+        <div className="flex items-center justify-between text-sm">
+          <span className="text-slate-500">Page {page} of {pages}</span>
+          <div className="flex gap-2">
+            <Button variant="outline" size="sm" disabled={page <= 1} onClick={() => setPage((p) => p - 1)}>
+              Previous
+            </Button>
+            <Button variant="outline" size="sm" disabled={page >= pages} onClick={() => setPage((p) => p + 1)}>
+              Next
+            </Button>
+          </div>
+        </div>
+      )}
+
       {loading ? (
         <div className="flex justify-center rounded-2xl border border-slate-200 dark:border-[#162740] bg-white dark:bg-[#0b1322] py-12">
           <Spinner className="h-6 w-6 text-blue-600 dark:text-blue-400" />
@@ -1092,20 +1106,6 @@ export default function OrdersPage() {
             </div>
           </div>
         </>
-      )}
-
-      {pages > 1 && (
-        <div className="flex items-center justify-between text-sm">
-          <span className="text-slate-500">Page {page} of {pages}</span>
-          <div className="flex gap-2">
-            <Button variant="outline" size="sm" disabled={page <= 1} onClick={() => setPage((p) => p - 1)}>
-              Previous
-            </Button>
-            <Button variant="outline" size="sm" disabled={page >= pages} onClick={() => setPage((p) => p + 1)}>
-              Next
-            </Button>
-          </div>
-        </div>
       )}
 
       <Dialog
